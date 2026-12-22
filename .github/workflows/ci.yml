@@ -1,0 +1,31 @@
+name: Alpha verification
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with:
+          dotnet-version: '10.0.405'
+      - name: Build
+        run: |
+          dotnet restore src/ReleasePassport --configfile NuGet.Config
+          dotnet build src/ReleasePassport -c Release --no-restore
+      - name: Run CLI evidence tests
+        run: python3 scripts/smoke.py
+      - name: Prepare synthetic evidence
+        run: python3 scripts/generate_demo.py demo
+      - name: Verify using local composite action
+        uses: ./
+        with:
+          contract: demo/contract.json
+          evidence: demo/evidence.json
+          artifact: demo/artifact.txt
