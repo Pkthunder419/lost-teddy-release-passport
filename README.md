@@ -2,6 +2,12 @@
 
 **A green CI run is not proof of a working release.** Release Passport checks whether independently collected deployment, database and feature readback evidence matches an exact, predeclared release contract. A C#/.NET 10 CLI and composite GitHub Action, licensed under MIT; no third-party NuGet packages, application network requests, production writes, deployment commands or migrations. Source includes only the offline evidence validator, fixtures, and tests. It does not include any hosted monitoring, commercial features, or automated deployment collectors.
 
+## Need help diagnosing a deployment or integration?
+
+If CI says a release is green but the actual application behaves differently, Lost Teddy Productions offers a one-hour technical review of a scoped workflow. [Request an Integration Diagnostic (from $180)](https://contra.com/s/2NgeeLgZ-integration-diagnostic-one-hour-technical-review). The review is separate from this free MIT alpha; it is not a guarantee of a repair.
+
+Please share only a nonconfidential description initially, never production secrets or customer records.
+
 ## Quick start
 
 Install .NET 10 SDK and Python 3 (only for demo/test generation).
